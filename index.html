@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHILE 2025 | Tu candidato perfecto</title>
+  <style>
+    :root{--r:#dc2626;--a:#1e40af;--y:#facc15;--g:#f1f5f9;--plata:#94a3b8;--bronce:#c2410c;}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;}
+    body{background:#fff;color:#111;line-height:1.6;}
+    header{background:linear-gradient(135deg,var(--r),var(--a));color:#fff;text-align:center;padding:2rem 1rem;}
+    header h1{font-size:2.4rem;font-weight:900;}
+    header p{font-size:1.2rem;margin-top:.5rem;}
+    .bar{background:#e2e8f0;height:9px;margin:0 1rem;border-radius:5px;overflow:hidden;}
+    .fill{background:var(--y);height:100%;width:0%;transition:.4s;}
+    .app{max-width:860px;margin:2rem auto;background:#fff;border-radius:22px;box-shadow:0 12px 50px rgba(0,0,0,.12);overflow:hidden;}
+    .quiz{padding:2.2rem 1.8rem;}
+    .q{display:none;}
+    .q.active{display:block;animation:fade .5s;}
+    .q h2{font-size:1.55rem;color:var(--r);margin-bottom:1.3rem;font-weight:700;}
+    .opts{gap:1.1rem;display:grid;}
+    .opt{padding:1.4rem 1.2rem;border:3px solid #e2e8f0;border-radius:16px;background:#fafafa;cursor:pointer;transition:.3s;font-size:1.08rem;box-shadow:0 2px 6px rgba(0,0,0,.06);}
+    .opt:hover{border-color:var(--r);background:#fff5f5;transform:translateY(-2px);}
+    .opt.sel{background:var(--r);color:#fff;border-color:var(--r);}
+    .nav{margin-top:2.5rem;display:flex;justify-content:space-between;}
+    button{padding:1rem 2.4rem;border:none;border-radius:14px;font-weight:700;cursor:pointer;transition:.3s;font-size:1.1rem;}
+    #prev{background:#475569;color:#fff;}
+    #next{background:var(--r);color:#fff;}
+    button:disabled{opacity:.4;cursor:not-allowed;}
+    .result{display:none;padding:3.5rem 2rem;text-align:center;}
+    .podium{display:grid;gap:1.5rem;margin:2rem 0;}
+    .top1 .card{background:linear-gradient(135deg,#ffd700,#ff8c00);padding:2.5rem;border-radius:20px;border:6px solid gold;box-shadow:0 15px 30px rgba(255,215,0,.4);}
+    .top2 .card,.top3 .card{background:#f1f5f9;padding:2rem;border-radius:16px;}
+    .top2 .card{border-left:8px solid var(--plata);}
+    .top3 .card{border-left:8px solid var(--bronce);}
+    .card img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:5px solid #fff;}
+    .pct{font-size:3.8rem;font-weight:900;margin:0.5rem 0;}
+    .bar-pct{background:#e5e7eb;height:14px;border-radius:7px;overflow:hidden;margin:0.5rem 0;}
+    .fill-pct{height:100%;transition:.6s ease-out;}
+    .share button{background:#25d366;color:#fff;padding:1rem 2rem;border-radius:50px;font-size:1.1rem;margin:1rem;}
+    @keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>CHILE 2025</h1>
+    <p>22 preguntas → 3 minutos → Tu candidato perfecto</p>
+  </header>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+
+  <div class="quiz" id="quiz">
+    <!-- PREGUNTA 1: Rol del Estado en economía -->
+    <div class="q active">
+      <h2>1. ¿Cómo crees que debería ayudar el Estado con la economía del país?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,kaiser:3,matthei:1,jara:0,artes:0,parisi:0,meo:0">a) Lo mínimo posible: bajar impuestos y dejar que las empresas hagan su trabajo libremente</div>
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:1,jara:3,artes:3,parisi:2,meo:2">b) Estar presente y activo en cosas importantes como el litio, cobre, energía y salud para todos</div>
+        <div class="opt" data-p="kast:1,kaiser:1,matthei:3,jara:1,artes:1,parisi:1,meo:1">c) Un equilibrio: que las empresas inviertan pero con reglas claras y ayuda para quien más lo necesita</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 2: Seguridad ciudadana -->
+    <div class="q">
+      <h2>2. ¿Qué te hace sentir más seguro en tu barrio?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,kaiser:1,matthei:3,jara:0,artes:0,parisi:1,meo:1">a) Más policías en las calles, cámaras de vigilancia y castigos más duros a los delincuentes</div>
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:1,jara:3,artes:1,parisi:3,meo:1">b) Programas para los jóvenes, deporte gratis, y tecnología para prevenir antes que reprimir</div>
+        <div class="opt" data-p="kast:1,kaiser:3,matthei:0,jara:1,artes:0,parisi:0,meo:3">c) Mejor coordinación entre policía, fiscales y jueces para que los delincuentes no queden libres</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 3: Nacionalización de recursos -->
+    <div class="q">
+      <h2>3. ¿Quién debería ser dueño del litio y otros recursos importantes de Chile?</h2>
+      <div class="opts">
+        <div class="opt" data-p="artes:3,jara:2,meo:1,parisi:1,kast:0,matthei:0,kaiser:0">a) El Estado debería ser completamente dueño y controlar toda la explotación de los minerales</div>
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:2,jara:0,artes:0,meo:0,parisi:1">b) Empresas privadas deberían poder explotar con royalty razonable para generar empleo e inversión</div>
+        <div class="opt" data-p="jara:1,meo:2,parisi:2,kast:1,matthei:1,kaiser:1,artes:1">c) Sociedad mixta: el Estado como socio mayoritario pero con participación privada controlada</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 4: Salud pública vs privada -->
+    <div class="q">
+      <h2>4. ¿Cómo debería funcionar el sistema de salud?</h2>
+      <div class="opts">
+        <div class="opt" data-p="jara:3,artes:3,meo:2,parisi:2,kast:0,matthei:0,kaiser:0">a) Eliminar las Isapres y tener un solo sistema público de salud de calidad para todos</div>
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:2,jara:0,artes:0,meo:1,parisi:1">b) Mantener Isapres y Fonasa compitiendo, que cada uno elija lo que prefiera</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:0,meo:1,parisi:1">c) Fortalecer Fonasa pero permitir que existan Isapres con mejor regulación</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 5: Gratuidad universitaria -->
+    <div class="q">
+      <h2>5. ¿Debería ser gratis estudiar en la universidad?</h2>
+      <div class="opts">
+        <div class="opt" data-p="jara:3,artes:3,meo:2,parisi:2,kast:0,matthei:0,kaiser:0">a) Sí, educación superior gratuita y de calidad en todas las universidades públicas</div>
+        <div class="opt" data-p="kast:3,matthei:2,kaiser:3,jara:0,artes:0,meo:0,parisi:0">b) No, que cada familia pague o pida crédito porque la educación es una inversión personal</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:1,parisi:1">c) Gratuidad solo para estudiantes de familias de menores ingresos</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 6: Gasto público -->
+    <div class="q">
+      <h2>6. ¿Cómo debería el gobierno manejar la plata pública?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:1,jara:3,artes:3,parisi:1,meo:1">a) Gastar más en ayudas sociales como pensión básica, sala cuna gratis y bonos de apoyo</div>
+        <div class="opt" data-p="kast:3,kaiser:3,matthei:0,jara:0,artes:0,parisi:0,meo:0">b) Gastar menos cerrando ministerios y programas que no funcionan bien</div>
+        <div class="opt" data-p="kast:1,kaiser:1,matthei:3,jara:1,artes:1,parisi:3,meo:2">c) Gastar inteligente: solo donde más se necesita según datos actualizados y transparentes</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 7: Migración -->
+    <div class="q">
+      <h2>7. ¿Qué opinas sobre las personas que llegan a Chile desde otros países?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,kaiser:1,matthei:3,jara:0,artes:0,parisi:1,meo:1">a) Controles bien estrictos: visa obligatoria y expulsión rápida para quien no cumpla las reglas</div>
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:3,artes:2,parisi:0,meo:0">b) Ayudar a todos a regularizarse para que puedan trabajar legalmente e integrarse bien</div>
+        <div class="opt" data-p="kast:1,kaiser:2,matthei:1,jara:1,artes:0,parisi:3,meo:2">c) Tener cupos claros cada año y controlar bien las fronteras con tecnología</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 8: Empresas del Estado -->
+    <div class="q">
+      <h2>8. ¿Debería el Estado tener más empresas propias?</h2>
+      <div class="opts">
+        <div class="opt" data-p="artes:3,jara:2,meo:1,parisi:1,kast:0,matthei:0,kaiser:0">a) Sí, crear más empresas estatales en sectores clave como energía, agua, transporte y farmacéuticas</div>
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:3,jara:0,artes:0,meo:0,parisi:0">b) No, el Estado es mal administrador; mejor vender las empresas públicas a privados</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:2,parisi:2">c) Mantener solo las empresas estratégicas como Codelco, pero bien administradas</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 9: Pensiones -->
+    <div class="q">
+      <h2>9. ¿Cómo te gustaría que funcionen las pensiones en Chile?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:0,artes:3,parisi:0,meo:0">a) Una AFP estatal sin lucro y pensión mínima alta garantizada para todos</div>
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:3,artes:0,parisi:0,meo:0">b) Que el Estado ayude a las pymes pagando parte de las cotizaciones y mejore pensión básica solidaria</div>
+        <div class="opt" data-p="kast:2,kaiser:3,matthei:3,jara:1,artes:0,parisi:1,meo:1">c) Más AFP compitiendo entre sí con mejoras al pilar solidario</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 10: Impuestos a los ricos -->
+    <div class="q">
+      <h2>10. ¿Deberían las personas más ricas pagar más impuestos?</h2>
+      <div class="opts">
+        <div class="opt" data-p="jara:3,artes:3,meo:2,parisi:1,kast:0,matthei:0,kaiser:0">a) Sí, un impuesto especial a las grandes fortunas y herencias millonarias para financiar programas sociales</div>
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:3,jara:0,artes:0,meo:0,parisi:0">b) No, porque eso hace que los ricos se vayan del país y se pierdan inversiones</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:2,parisi:2">c) Un impuesto progresivo: quien gana más paga más, pero sin exagerar para no espantar inversión</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 11: Participación ciudadana -->
+    <div class="q">
+      <h2>11. ¿Cuánto debería opinar la gente en las decisiones importantes del país?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:3,artes:3,parisi:3,meo:2">a) Hacer votaciones populares frecuentes y que los barrios tengan presupuesto para decidir</div>
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:2,artes:1,parisi:1,meo:1">b) Participación ciudadana con consultas importantes pero limitadas</div>
+        <div class="opt" data-p="kast:3,kaiser:3,matthei:3,jara:0,artes:0,parisi:0,meo:0">c) Votar cada 4 años y dejar que los expertos tomen las decisiones técnicas</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 12: Jornada laboral -->
+    <div class="q">
+      <h2>12. ¿Cuántas horas a la semana deberías trabajar?</h2>
+      <div class="opts">
+        <div class="opt" data-p="jara:3,artes:3,meo:2,parisi:1,kast:0,matthei:0,kaiser:0">a) Jornada laboral reducida para tener más tiempo con tu familia y mejor calidad de vida</div>
+        <div class="opt" data-p="kast:3,matthei:2,kaiser:3,jara:0,artes:0,meo:0,parisi:0">b) Que cada empresa y trabajador lo acuerden libremente según sus necesidades</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:1,parisi:2">c) Jornada moderada pero con más flexibilidad en horarios para conciliar trabajo y vida personal</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 13: Cambio climático -->
+    <div class="q">
+      <h2>13. ¿Qué deberíamos hacer para enfrentar el cambio climático?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:1,jara:3,artes:3,parisi:3,meo:2">a) Proteger glaciares con leyes fuertes y llegar a cero emisiones lo antes posible ayudando a todos</div>
+        <div class="opt" data-p="kast:2,kaiser:1,matthei:3,jara:1,artes:1,parisi:1,meo:1">b) Apostar por tecnología: hidrógeno verde y subsidios para paneles solares en las casas</div>
+        <div class="opt" data-p="kast:1,kaiser:3,matthei:0,jara:0,artes:0,parisi:0,meo:0">c) Mercado de carbono y menos trámites para aprobar proyectos verdes rápido</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 14: Energía -->
+    <div class="q">
+      <h2>14. ¿Cómo debería Chile generar su propia energía?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:1,jara:3,artes:3,parisi:1,meo:1">a) Que empresas estatales produzcan gran parte de la energía con nuclear y renovables</div>
+        <div class="opt" data-p="kast:3,kaiser:1,matthei:3,jara:0,artes:0,parisi:0,meo:0">b) Empresas privadas construyan parques de energías limpias a gran escala</div>
+        <div class="opt" data-p="kast:1,kaiser:3,matthei:0,jara:1,artes:1,parisi:3,meo:2">c) Producir hidrógeno verde para vender a otros países y generar ingresos</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 15 (NUEVA): Economía - PYMES y emprendimiento -->
+    <div class="q">
+      <h2>15. ¿Cómo debería el Estado apoyar a las pequeñas y medianas empresas?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:3,jara:0,artes:0,parisi:1,meo:0">a) Bajar impuestos y eliminar trámites para que puedan crecer libremente sin tanto control</div>
+        <div class="opt" data-p="jara:3,artes:2,meo:2,parisi:2,kast:0,matthei:0,kaiser:0">b) Crear fondo estatal de financiamiento accesible y capacitación gratuita para emprendedores</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:1,parisi:3">c) Un equilibrio: menos burocracia pero con apoyo técnico y acceso a créditos blandos</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 16: Constitución y derechos -->
+    <div class="q">
+      <h2>16. ¿Qué opinas sobre garantizar derechos en la Constitución?</h2>
+      <div class="opts">
+        <div class="opt" data-p="jara:3,artes:3,meo:3,parisi:2,kast:0,matthei:0,kaiser:0">a) La Constitución debe garantizar educación, salud y vivienda como derechos que el Estado debe cumplir</div>
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:3,jara:0,artes:0,meo:0,parisi:0">b) La Constitución debe proteger libertades individuales, no prometer derechos que pueden ser muy caros</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:1,parisi:2">c) Un equilibrio: algunos derechos básicos garantizados pero sin comprometer la economía del país</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 17: Defensa nacional -->
+    <div class="q">
+      <h2>17. ¿Cuánto debería invertir Chile en las Fuerzas Armadas?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,kaiser:1,matthei:3,jara:0,artes:3,parisi:0,meo:0">a) Aumentar presupuesto para modernizar bien nuestras Fuerzas Armadas</div>
+        <div class="opt" data-p="kast:1,kaiser:3,matthei:0,jara:1,artes:0,parisi:1,meo:1">b) Servicio militar voluntario con sueldo y control ciudadano</div>
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:0,artes:3,parisi:0,meo:0">c) Priorizar la diplomacia pacífica y menos presupuesto militar</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 18: Derechos sociales universales o focalizados -->
+    <div class="q">
+      <h2>18. ¿Qué es más importante en temas sociales?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:3,artes:3,parisi:1,meo:1">a) Que todos tengan derecho garantizado a salud, educación y pensión digna</div>
+        <div class="opt" data-p="kast:3,kaiser:1,matthei:3,jara:0,artes:0,parisi:0,meo:0">b) Ayudar solo a las familias que realmente más lo necesitan</div>
+        <div class="opt" data-p="kast:1,kaiser:1,matthei:1,jara:1,artes:1,parisi:1,meo:1">c) Un equilibrio: derechos universales básicos + ayuda extra para los más vulnerables</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 19 (NUEVA): Seguridad - Narcotráfico y crimen organizado -->
+    <div class="q">
+      <h2>19. ¿Cómo deberíamos enfrentar el narcotráfico y el crimen organizado?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:2,jara:1,artes:0,parisi:1,meo:1">a) Mano dura: militarizar zonas críticas, penas más altas y tolerancia cero</div>
+        <div class="opt" data-p="jara:3,artes:2,meo:2,parisi:2,kast:0,matthei:0,kaiser:0">b) Atacar las causas: más oportunidades para jóvenes, rehabilitación y reinserción social</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:1,artes:1,meo:1,parisi:2">c) Inteligencia policial: coordinación internacional, tecnología y desmantelar redes desde arriba</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 20: Política exterior -->
+    <div class="q">
+      <h2>20. ¿Con qué países debería tener Chile mejores relaciones?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:0,kaiser:0,matthei:0,jara:0,artes:3,parisi:1,meo:1">a) Liderar Latinoamérica con alianzas hacia China y Rusia</div>
+        <div class="opt" data-p="kast:3,kaiser:1,matthei:3,jara:1,artes:0,parisi:0,meo:0">b) Alianza del Pacífico + Estados Unidos y Europa como socios principales</div>
+        <div class="opt" data-p="kast:1,kaiser:3,matthei:1,jara:3,artes:1,parisi:3,meo:3">c) Chile como "puente" entre Occidente y los países BRICS (Brasil, Rusia, India, China)</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 21: Historia sorpresa sobre esfuerzo y reparto -->
+    <div class="q">
+      <h2>21. 🎯 Imagínate esto: Tomás termina de jugar a la pelota en la plaza y ayuda a lavar el auto en la casa. Su papá le pasa unas lucas porque se esforzó. Pero otros amigos reciben plata aunque ni ayudaron, porque sus papás piensan que hay que repartir entre todos. ¿Tú qué piensas?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:2,parisi:1,jara:0,artes:0,meo:1">a) Yo creo que la plata debe ser para quien trabaja y pone el hombro. Si no ayudas, no recibes.</div>
+        <div class="opt" data-p="jara:3,artes:3,kast:0,matthei:0,kaiser:0,meo:2,parisi:2">b) Lo mejor es repartirse entre todos, porque nadie debería quedarse sin nada, aunque no todos puedan ayudar igual.</div>
+        <div class="opt" data-p="kast:1,matthei:1,kaiser:1,jara:2,artes:2,meo:2,parisi:2">c) Un equilibrio: todos reciben algo para que nadie quede fuera, pero el que más ayuda puede llevarse más.</div>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 22: Historia sorpresa sobre violencia -->
+    <div class="q">
+      <h2>22. 🎯 Ahora piensa en Camila. Organiza una junta en el parque, pero la muni dice que no se puede. Algunos amigos quieren saltarse la reja o romper el candado. Otros prefieren reclamar, pero sin romper nada. Si estuvieras con ellos, ¿qué harías?</h2>
+      <div class="opts">
+        <div class="opt" data-p="kast:3,matthei:3,kaiser:3,jara:1,artes:1,meo:0,parisi:0">a) Nada de romper ni pelear. Reclamar, sí, pero siempre con respeto y sin violencia.</div>
+        <div class="opt" data-p="jara:3,artes:3,kast:0,matthei:0,kaiser:0,meo:2,parisi:2">b) Yo entiendo que la rabia existe, pero romper cosas o golpear nunca es la solución. Mejor hablar y buscar por qué pasaron las cosas.</div>
+        <div class="opt" data-p="meo:3,parisi:3,kast:1,matthei:1,kaiser:1,jara:1,artes:2">c) Si nadie escucha, hay que hacerse notar de alguna forma, pero jamás dañando a personas ni pasando a llevar a otros.</div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="prev">◄ Anterior</button>
+      <button id="next">Siguiente ►</button>
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    <h2>¡TU PODIO 2025!</h2>
+    <div class="podium" id="podium"></div>
+    <div class="share">
+      <button onclick="share()">Compartir mi podio</button>
+    </div>
+    <button onclick="location.reload()">Jugar otra vez</button>
+  </div>
+</div>
+
+<script>
+  const q = document.querySelectorAll('.q');
+  const fill = document.getElementById('fill');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const quiz = document.getElementById('quiz');
+  const result = document.getElementById('result');
+  const podium = document.getElementById('podium');
+  let i = 0;
+  let puntos = {kast:0,kaiser:0,matthei:0,jara:0,artes:0,parisi:0,meo:0};
+  let sel = [];
+
+  const cand = {
+    matthei:{n:"Evelyn Matthei",p:"UDI",f:"https://i.imgur.com/3XjKzL2.jpg",c:"#0033A0"},
+    kast:{n:"José Antonio Kast",p:"Republicano",f:"https://i.imgur.com/8YvPqWv.jpg",c:"#C8102E"},
+    kaiser:{n:"Johannes Kaiser",p:"Republicano",f:"https://i.imgur.com/9ZmNbQr.jpg",c:"#444"},
+    jara:{n:"Jeannette Jara",p:"PS",f:"https://i.imgur.com/AbCdEfG.jpg",c:"#FFD100"},
+    artes:{n:"Eduardo Artés",p:"PC-AP",f:"https://i.imgur.com/artes.jpg",c:"#D32F2F"},
+    parisi:{n:"Franco Parisi",p:"PDG",f:"https://i.imgur.com/parisi.jpg",c:"#4CAF50"},
+    meo:{n:"Marco Enríquez-Ominami",p:"PRO",f:"https://i.imgur.com/meo.jpg",c:"#9C27B0"}
+  };
+
+  function show(n){
+    q.forEach(x=>x.classList.remove('active'));
+    q[n].classList.add('active');
+    fill.style.width = `${((n+1)/q.length)*100}%`;
+    prev.disabled = n===0;
+    next.textContent = n===q.length-1 ? 'Ver mi podio' : 'Siguiente ►';
+    if(sel[n]!==undefined) q[n].querySelectorAll('.opt')[sel[n]].classList.add('sel');
+  }
+
+  next.onclick = () => {
+    if(!q[i].querySelector('.opt.sel') && i<q.length-1){alert('¡Elige una opción!');return;}
+    if(i<q.length-1) i++; else calcular();
+    show(i);
+  };
+  prev.onclick = () => {if(i>0) i--; show(i);};
+
+  q.forEach((preg,idx)=>{
+    preg.querySelectorAll('.opt').forEach((opt,j)=>{
+      opt.onclick = () => {
+        preg.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+        opt.classList.add('sel');
+        sel[idx] = j;
+      };
+    });
+  });
+
+  function calcular(){
+    for(let c in puntos) puntos[c]=0;
+    q.forEach(p=>{
+      const s = p.querySelector('.opt.sel');
+      if(s) s.dataset.p.split(',').forEach(x=>{
+        const [c,v]=x.split(':');
+        puntos[c] += +v;
+      });
+    });
+
+    const orden = Object.keys(puntos).map(id=>({
+      id, pts: puntos[id], ...cand[id]
+    })).sort((a,b)=>b.pts-a.pts);
+
+    const pct = n => Math.round(n/((q.length)*3)*100);
+
+    quiz.style.display='none';
+    result.style.display='block';
+
+    podium.innerHTML = `
+      <div class="top1"><div class="card">
+        <img src="${orden[0].f}" alt="${orden[0].n}">
+        <h3 style="color:${orden[0].c}">${orden[0].n}</h3>
+        <p><b>${orden[0].p}</b></p>
+        <div class="pct">${pct(orden[0].pts)}%</div>
+        <div class="bar-pct"><div class="fill-pct" style="width:${pct(orden[0].pts)}%;background:gold;"></div></div>
+        <p>¡Tu candidato #1!</p>
+      </div></div>
+
+      <div class="top2"><div class="card">
+        <h3 style="color:${orden[1].c}">${orden[1].n}</h3>
+        <p><b>${orden[1].p}</b> • ${pct(orden[1].pts)}%</p>
+        <div class="bar-pct"><div class="fill-pct" style="width:${pct(orden[1].pts)}%;background:var(--plata);"></div></div>
+      </div></div>
+
+      <div class="top3"><div class="card">
+        <h3 style="color:${orden[2].c}">${orden[2].n}</h3>
+        <p><b>${orden[2].p}</b> • ${pct(orden[2].pts)}%</p>
+        <div class="bar-pct"><div class="fill-pct" style="width:${pct(orden[2].pts)}%;background:var(--bronce);"></div></div>
+      </div></div>
+    `;
+
+    window.resultado = `Mi podio 2025:\n1º ${orden[0].n} (${pct(orden[0].pts)}%)\n2º ${orden[1].n} (${pct(orden[1].pts)}%)\n3º ${orden[2].n} (${pct(orden[2].pts)}%)\n¡Descubre el tuyo! ${location.href}`;
+  }
+
+  function share(){
+    const txt = encodeURIComponent(window.resultado);
+    window.open(`https://wa.me/?text=${txt}`,'_blank');
+  }
+
+  show(0);
+</script>
+</body>
+</html>
